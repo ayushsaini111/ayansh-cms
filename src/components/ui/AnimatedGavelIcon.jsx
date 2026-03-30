@@ -11,7 +11,7 @@ const AnimatedIcon = ({ isOpen,onClick}) => {
      className="relative flex z-700 items-center gap-1 w-12 h-6 py-s24">
       {/* LEFT candle */}
       <Image
-        src={"/Images/candel1.png"}
+        src={"/Images/Rectangle.png"}
         color=""
         alt="Candle Icon"
         width={32}
@@ -20,14 +20,14 @@ const AnimatedIcon = ({ isOpen,onClick}) => {
           w-2 h-6
           transition-all duration-500 ease-in-out
           ${isOpen
-            ? "translate-y-2 scale-105 "
+            ? "translate-y-0 scale-105 "
             : "translate-y-0 scale-100 "}
         `}
       />
 
       {/* RIGHT candle */}
       <Image
-                src={"/Images/candel1.png"}
+                src={"/Images/Rectangle.png"}
 
         alt="Candle Icon"
         width={32}

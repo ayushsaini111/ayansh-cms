@@ -38,6 +38,7 @@ export async function PUT(req) {
     title: body.title,
     image: body.image,
     price: body.price,
+      location: body.location,
     points: body.points,
   };
 
@@ -46,14 +47,23 @@ export async function PUT(req) {
     updateData.video = body.video;
   }
 
-  const updated = await MapSection.findByIdAndUpdate(
-    body.id,
-    updateData,
-    {
-      returnDocument: "after", // ✅ IMPORTANT FIX
-      runValidators: true,
-    }
-  );
+const updated = await MapSection.findByIdAndUpdate(
+  body.id,
+  {
+    $set: {
+      title: body.title,
+      image: body.image,
+      price: body.price,
+      location: body.location, // ✅ force set
+      points: body.points,
+      ...(body.video !== undefined && { video: body.video }),
+    },
+  },
+  {
+    new: true, // ✅ use this instead (cleaner)
+    runValidators: true,
+  }
+);
 
   console.log("✅ Updated:", updated); // 👈 debug
 

@@ -81,6 +81,9 @@ function SidebarContent({ pathname, onClick = () => {} }) {
     { name: " Infra Build",contain:"infra", href: "/dashboard/infra", icon: <Video size={18} /> },
     { name: "Builders & Developer",contain:"builder", href: "/dashboard/builder", icon: <ListChecks size={18} /> },
     { name: " Civil Solutions",contain:"civil", href: "/dashboard/civil", icon: <ListChecks size={18} /> },
+    { name: " Clients",contain:"clients", href: "/dashboard/clients", icon: <ListChecks size={18} /> },
+    { name: " Reviews",contain:"reviews", href: "/dashboard/reviews", icon: <ListChecks size={18} /> },
+    { name: " Contacts",contain:"contacts", href: "/dashboard/contacts", icon: <ListChecks size={18} /> },
   
   ];
 

@@ -43,7 +43,7 @@ export default function ConfirmModal({
             onClick={onConfirm}
             className="px-s16 py-s8 rounded-r16 bg-red-500 text-white hover:bg-red-600 transition flex items-center gap-s8"
           >
-          
+          Delete
           </button>
 
         </div>
