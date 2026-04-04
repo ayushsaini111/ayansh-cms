@@ -1,32 +1,77 @@
-import Button from "@/components/ui/Button"
-import React from "react"
-import Link from "next/link"
+"use client";
+
+import React from "react";
+import { useRouter } from "next/navigation";
+import { Building2, Video, Map, ArrowUpRight } from "lucide-react";
+
+const cards = [
+  {
+    title: "Interior & Exterior",
+    description: "Manage interior and exterior property details",
+    route: "/dashboard/builder/designs",
+    icon: Building2,
+    count: "Listings",
+    accent: "#49B73E",
+    accentLight: "#DBF1D8",
+  }
+];
 
 export default function Page() {
+  const router = useRouter();
+
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gray-100 px-6">
+    <section className="min-h-screen bg-background p-s24 md:p-s40 rounded-r24">
+      <div className="max-w-5xl mx-auto space-y-s40">
 
-      <div className="text-center max-w-xl">
+        {/* HEADER */}
+        <div>
+          <p className="caption text-secondary uppercase tracking-widest mb-s8">
+            Ayansh
+          </p>
+          <h1 className="heading-h2 text-main">Builder & Developer </h1>
+          <p className="body-default text-secondary mt-s8">
+            Manage your content of ayansh Builder & Developer  .
+          </p>
+        </div>
 
-        {/* Heading */}
-        <h1 className="text-5xl md:text-6xl font-serif tracking-wide mb-6">
-          COMING SOON
-        </h1>
+        {/* DIVIDER */}
+        <div className="h-px bg-secondary-main" />
 
-        {/* Description */}
-        <p className="text-gray-500 body-default max-w-sm mx-auto md:text-base mb-10">
-          We’re working on this page. Please revisit after some time.
-        </p>
+        {/* CARDS */}
+        <div className="grid md:grid-cols-3 gap-s24">
+          {cards.map(({ title, description, route, icon: Icon, count }) => (
+            <button
+              key={title}
+              onClick={() => router.push(route)}
+              className="group text-left rounded-r24 border-2 border-secondary-main bg-background p-s24 hover:border-primary-main transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
+            >
+              {/* TOP ROW */}
+              <div className="flex items-start justify-between mb-s24">
+                <div className="w-12 h-12 rounded-r16 bg-primary-light flex items-center justify-center">
+                  <Icon size={22} className="text-primary-main" />
+                </div>
+                <ArrowUpRight
+                  size={18}
+                  className="text-secondary group-hover:text-primary-main transition-colors group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transform transition-transform duration-200"
+                />
+              </div>
 
-        {/* Button */}
-        <Link href="/dashboard">
-          <Button  variant="secondary">
-            ← Back
-          </Button>
-        </Link>
+              {/* TEXT */}
+              <div className="space-y-s8">
+                <p className="heading-h6 text-main">{title}</p>
+                <p className="body-default text-secondary">{description}</p>
+              </div>
 
+              {/* BOTTOM TAG */}
+              <div className="mt-s24 pt-s16 border-t border-secondary-main">
+                <span className="caption text-primary-main font-medium uppercase tracking-widest">
+                  {count} →
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
-
     </section>
-  )
+  );
 }

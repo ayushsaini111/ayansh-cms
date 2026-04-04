@@ -5,7 +5,8 @@ import {
   Building2, Video, Map, ArrowUpRight, TrendingUp,
   Eye, Clock, ChevronRight, Activity, Plus,
   MapPin, BedDouble, Bath, Maximize, Play,
-  Sparkles, ArrowRight, ExternalLink,
+  ArrowRight, Paintbrush, Building2 as Building2Icon,
+  Image as ImageIcon,
 } from "lucide-react";
 
 export default function DashboardPage() {
@@ -13,24 +14,28 @@ export default function DashboardPage() {
 
   const [properties, setProperties] = useState([]);
   const [videos, setVideos] = useState([]);
+  const [designs, setDesigns] = useState([]);
   const [mapData, setMapData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
       try {
-        const [pRes, vRes, mRes] = await Promise.all([
+        const [pRes, vRes, mRes, dRes] = await Promise.all([
           fetch("/api/properties"),
           fetch("/api/videos"),
           fetch("/api/map"),
+          fetch("/api/designs"),
         ]);
-        const [pData, vData, mData] = await Promise.all([
+        const [pData, vData, mData, dData] = await Promise.all([
           pRes.json(),
           vRes.json(),
           mRes.json(),
+          dRes.json(),
         ]);
         setProperties(Array.isArray(pData) ? pData : []);
         setVideos(Array.isArray(vData) ? vData : []);
+        setDesigns(Array.isArray(dData) ? dData : []);
         setMapData(Array.isArray(mData) ? mData[0] : mData);
       } catch (e) {
         console.error(e);
@@ -43,7 +48,11 @@ export default function DashboardPage() {
   const liveProperties = properties.filter((p) => p.showOnFrontend);
   const totalProperties = properties.length;
   const totalVideos = videos.length;
+  const totalDesigns = designs.length;
+  const interiorCount = designs.filter((d) => d.category === "interior").length;
+  const exteriorCount = designs.filter((d) => d.category === "exterior").length;
   const latestVideo = videos[0] || null;
+  const latestDesigns = designs.slice(0, 6);
 
   const fmtDate = (d) =>
     d
@@ -54,7 +63,6 @@ export default function DashboardPage() {
         })
       : "—";
 
-  /* ═══════════════════ RENDER ═══════════════════ */
   return (
     <section className="min-h-screen bg-background px-4 py-6 sm:px-6 sm:py-8 md:px-s40 md:py-s40 rounded-r24">
       <div className="max-w-[1200px] mx-auto space-y-8 md:space-y-s48">
@@ -82,7 +90,7 @@ export default function DashboardPage() {
         </div>
 
         {/* ══════════ STAT CARDS ══════════ */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-s16">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-s16">
           {[
             {
               label: "Properties",
@@ -105,8 +113,18 @@ export default function DashboardPage() {
               route: "/dashboard/elevating/video",
             },
             {
+              label: "Designs",
+              value: totalDesigns,
+              sub: `${interiorCount} interior · ${exteriorCount} exterior`,
+              icon: ImageIcon,
+              gradient: "from-rose-500 to-rose-600",
+              bg: "bg-rose-50",
+              text: "text-rose-600",
+              route: "/dashboard/builder/designs",
+            },
+            {
               label: "Map Section",
-              value: mapData ? "Active" : "Inactive",
+              value: mapData ? "Active" : "—",
               sub: mapData
                 ? `Updated ${fmtDate(mapData.updatedAt)}`
                 : "Not configured yet",
@@ -116,44 +134,47 @@ export default function DashboardPage() {
               text: "text-amber-600",
               route: "/dashboard/elevating/map",
             },
-          ].map(({ label, value, sub, icon: Icon, gradient, bg, text, route }) => (
-            <button
-              key={label}
-              onClick={() => router.push(route)}
-              className="group relative text-left bg-white border border-gray-100 rounded-r24 p-5 sm:p-s24 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 overflow-hidden"
-            >
-              {/* decorative corner */}
-              <div
-                className={`absolute -top-8 -right-8 w-24 h-24 bg-gradient-to-br ${gradient} rounded-full opacity-[0.06] group-hover:opacity-[0.1] transition-opacity`}
-              />
-
-              <div className="relative flex items-start justify-between mb-4 sm:mb-s16">
+          ].map(
+            ({ label, value, sub, icon: Icon, gradient, bg, text, route }) => (
+              <button
+                key={label}
+                onClick={() => router.push(route)}
+                className="group relative text-left bg-white border border-gray-100 rounded-r24 p-4 sm:p-s24 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+              >
                 <div
-                  className={`w-11 h-11 rounded-r16 ${bg} flex items-center justify-center`}
-                >
-                  <Icon size={20} className={text} />
-                </div>
-                <ArrowUpRight
-                  size={16}
-                  className="text-gray-300 group-hover:text-primary-main transition-colors duration-200"
+                  className={`absolute -top-8 -right-8 w-24 h-24 bg-gradient-to-br ${gradient} rounded-full opacity-[0.06] group-hover:opacity-[0.1] transition-opacity`}
                 />
-              </div>
 
-              {loading ? (
-                <div className="space-y-2">
-                  <div className="h-8 w-14 bg-gray-100 rounded-r8 animate-pulse" />
-                  <div className="h-3 w-28 bg-gray-50 rounded-r8 animate-pulse" />
+                <div className="relative flex items-start justify-between mb-3 sm:mb-s16">
+                  <div
+                    className={`w-10 h-10 sm:w-11 sm:h-11 rounded-r16 ${bg} flex items-center justify-center`}
+                  >
+                    <Icon size={18} className={text} />
+                  </div>
+                  <ArrowUpRight
+                    size={14}
+                    className="text-gray-300 group-hover:text-primary-main transition-colors duration-200"
+                  />
                 </div>
-              ) : (
-                <>
-                  <p className="heading-h3 text-main leading-none">{value}</p>
-                  <p className="caption text-secondary mt-1.5 leading-relaxed">
-                    {label} · {sub}
-                  </p>
-                </>
-              )}
-            </button>
-          ))}
+
+                {loading ? (
+                  <div className="space-y-2">
+                    <div className="h-7 w-12 bg-gray-100 rounded-r8 animate-pulse" />
+                    <div className="h-3 w-24 bg-gray-50 rounded-r8 animate-pulse" />
+                  </div>
+                ) : (
+                  <>
+                    <p className="heading-h4 sm:heading-h3 text-main leading-none">
+                      {value}
+                    </p>
+                    <p className="caption text-secondary mt-1 leading-relaxed">
+                      {sub}
+                    </p>
+                  </>
+                )}
+              </button>
+            )
+          )}
         </div>
 
         {/* ══════════ MAIN GRID ══════════ */}
@@ -192,21 +213,13 @@ export default function DashboardPage() {
                 ))}
               </div>
             ) : liveProperties.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 sm:py-s48 border-2 border-dashed border-gray-200 rounded-r24 bg-gray-50/30">
-                <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center mb-4">
-                  <Building2 size={24} className="text-gray-400" />
-                </div>
-                <p className="heading-h6 text-main mb-1">No live properties</p>
-                <p className="caption text-secondary mb-4">
-                  Toggle visibility from properties page
-                </p>
-                <button
-                  onClick={() => router.push("/dashboard/elevating/properties")}
-                  className="flex items-center gap-1.5 caption text-primary-main font-semibold hover:underline"
-                >
-                  Manage properties <ArrowRight size={13} />
-                </button>
-              </div>
+              <EmptyBlock
+                icon={Building2}
+                title="No live properties"
+                sub="Toggle visibility from properties page"
+                action="Manage properties"
+                onClick={() => router.push("/dashboard/elevating/properties")}
+              />
             ) : (
               <div className="space-y-3">
                 {liveProperties.slice(0, 5).map((p) => (
@@ -219,7 +232,6 @@ export default function DashboardPage() {
                       )
                     }
                   >
-                    {/* Thumb */}
                     <div className="w-20 h-16 sm:w-24 sm:h-[70px] rounded-r16 overflow-hidden shrink-0 bg-gray-100">
                       {p.featuredImage ? (
                         <img
@@ -234,7 +246,6 @@ export default function DashboardPage() {
                       )}
                     </div>
 
-                    {/* Info */}
                     <div className="flex-1 min-w-0 py-0.5">
                       <div className="flex items-center gap-2 mb-1">
                         <p className="text-sm font-semibold text-main truncate">
@@ -292,7 +303,6 @@ export default function DashboardPage() {
                   </div>
                 ))}
 
-                {/* Remaining count */}
                 {liveProperties.length > 5 && (
                   <button
                     onClick={() =>
@@ -328,7 +338,6 @@ export default function DashboardPage() {
                   className="group rounded-r24 overflow-hidden bg-white border border-gray-100 hover:border-primary-main/20 hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-200 cursor-pointer"
                   onClick={() => router.push("/dashboard/elevating/video")}
                 >
-                  {/* Video player — FIXED */}
                   <div className="relative w-full h-40 sm:h-50 bg-black">
                     <video
                       src={latestVideo.url}
@@ -343,7 +352,6 @@ export default function DashboardPage() {
                         e.target.currentTime = 0;
                       }}
                     />
-                  
                   </div>
 
                   <div className="p-4 flex items-center justify-between">
@@ -436,6 +444,8 @@ export default function DashboardPage() {
               )}
             </div>
 
+          </div>
+        </div>
             {/* ── QUICK ACTIONS ── */}
             <div className="space-y-2.5">
               <h2 className="heading-h6 text-main">Quick Actions</h2>
@@ -452,6 +462,12 @@ export default function DashboardPage() {
                     route: "/dashboard/elevating/video/add",
                     icon: Video,
                     color: "text-violet-600 bg-violet-50",
+                  },
+                  {
+                    label: "Upload Design",
+                    route: "/dashboard/builder/designs/add",
+                    icon: ImageIcon,
+                    color: "text-rose-600 bg-rose-50",
                   },
                   {
                     label: "Edit Map",
@@ -483,40 +499,89 @@ export default function DashboardPage() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* ══════════ OTHER BRANDS ══════════ */}
+        {/* ══════════ LATEST DESIGNS ══════════ */}
         <div className="space-y-4 md:space-y-s16">
-          <div>
-            <h2 className="heading-h5 text-main">Other Brands</h2>
-            <p className="caption text-secondary mt-1">
-              More CMS modules coming soon
-            </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="heading-h5 text-main">Latest Designs</h2>
+              <p className="caption text-secondary mt-0.5">
+                {interiorCount} interior · {exteriorCount} exterior
+              </p>
+            </div>
+            <button
+              onClick={() => router.push("/dashboard/builder/designs")}
+              className="flex items-center gap-1.5 caption text-primary-main hover:underline font-semibold"
+            >
+              View all <ChevronRight size={13} />
+            </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-s16">
-            {[
-              "Ayansh Infra Build",
-              "Ayansh Builders & Developer",
-              "Ayansh Civil Solutions",
-            ].map((name) => (
-              <div
-                key={name}
-                className="relative p-5 sm:p-s24 rounded-r24 border-2 border-dashed border-gray-200 bg-gray-50/30 overflow-hidden"
-              >
-                <div className="absolute top-3 right-3 caption px-2 py-0.5 bg-gray-100 text-gray-400 rounded-full font-medium">
-                  Soon
+
+          {loading ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-s16">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div
+                  key={i}
+                  className="aspect-square rounded-r16 sm:rounded-r24 bg-gray-100 animate-pulse"
+                />
+              ))}
+            </div>
+          ) : latestDesigns.length === 0 ? (
+            <EmptyBlock
+              icon={ImageIcon}
+              title="No designs yet"
+              sub="Upload your first interior or exterior design"
+              action="Upload design"
+              onClick={() => router.push("/dashboard/builder/designs/add")}
+            />
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-s16">
+              {latestDesigns.map((design) => (
+                <div
+                  key={design._id}
+                  className="group relative aspect-square rounded-r16 sm:rounded-r24 overflow-hidden bg-gray-100 cursor-pointer"
+                  onClick={() => router.push("/dashboard/builder/designs")}
+                >
+                  <img
+                    src={design.image}
+                    alt={design.category}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />
+
+                  {/* Category badge */}
+                  <span
+                    className={`absolute top-2 left-2 text-[8px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-r8 font-semibold capitalize ${
+                      design.category === "interior"
+                        ? "bg-violet-100 text-violet-700"
+                        : "bg-sky-100 text-sky-700"
+                    }`}
+                  >
+                    {design.category === "interior" ? (
+                      <span className="flex items-center gap-1">
+                        <Paintbrush size={8} className="hidden sm:block" />
+                        Interior
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1">
+                        <Building2 size={8} className="hidden sm:block" />
+                        Exterior
+                      </span>
+                    )}
+                  </span>
+
+                  {/* Date */}
+                  <div className="absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="caption text-white/80 text-[8px] sm:text-[10px] bg-black/40 backdrop-blur-sm px-1.5 py-0.5 rounded-r8 flex items-center gap-1">
+                      <Clock size={8} />
+                      {fmtDate(design.createdAt)}
+                    </span>
+                  </div>
                 </div>
-                <div className="w-10 h-10 rounded-r16 bg-gray-100 flex items-center justify-center mb-4">
-                  <Sparkles size={16} className="text-gray-300" />
-                </div>
-                <p className="heading-h6 text-gray-400">{name}</p>
-                <p className="caption text-gray-300 mt-1">
-                  Dashboard & CMS coming soon
-                </p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

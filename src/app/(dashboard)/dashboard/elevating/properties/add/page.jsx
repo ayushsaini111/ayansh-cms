@@ -260,15 +260,7 @@ export default function AddPropertyPage() {
                 </select>
               </div>
               <div>
-                <label className={labelCls}>Frontend Visibility</label>
-                <div className="flex items-center gap-3 mt-2">
-                  <button type="button" role="switch" aria-checked={showOnFrontend}
-                    onClick={() => setShowOnFrontend(v => !v)}
-                    className={`relative w-11 h-6 rounded-full transition-colors duration-200 shrink-0 ${showOnFrontend ? "bg-primary-main" : "bg-gray-300"}`}>
-                    <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-200 ${showOnFrontend ? "translate-x-5" : ""}`} />
-                  </button>
-                  <span className="text-sm text-secondary">{showOnFrontend ? "Visible on website" : "Hidden from website"}</span>
-                </div>
+             
               </div>
             </div>
           </div>

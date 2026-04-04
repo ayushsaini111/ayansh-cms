@@ -2,9 +2,18 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Building2, Video, Map, ArrowUpRight } from "lucide-react";
+import { Building2, Video, Map, ArrowUpRight,Image } from "lucide-react";
 
 const cards = [
+  {
+    title: "Hero Section",
+    description: "Manage hero section content",
+    route: "/dashboard/elevating/hero",
+    icon: Image,
+    count: "Layout",
+    accent: "#49B73E",
+    accentLight: "#DBF1D8",
+  },
   {
     title: "Properties",
     description: "Manage and view all property listings",

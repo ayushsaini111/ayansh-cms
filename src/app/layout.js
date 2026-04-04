@@ -1,5 +1,7 @@
 import "./globals.css";
 import { Castoro_Titling, Geist, Antonio } from "next/font/google";
+import CmsGuard from "@/Components/CmsGuard";
+
 
 export const metadata = {
   title: "Ayansh Elevating Lives",
@@ -33,7 +35,8 @@ export default function RootLayout({ children }) {
       className={` ${Primary.variable} ${Secondary.variable} ${tertiary.variable}`}
     >
       <body>
-        <>{children}</>
+        
+        <CmsGuard>{children}</CmsGuard>
       </body>
     </html>
   );
