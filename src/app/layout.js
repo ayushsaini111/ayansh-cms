@@ -1,6 +1,6 @@
 import "./globals.css";
 import { Castoro_Titling, Geist, Antonio } from "next/font/google";
-import CmsGuard from "@/Components/CmsGuard";
+import CmsGuard from "@/components/CmsGuard";
 
 
 export const metadata = {
