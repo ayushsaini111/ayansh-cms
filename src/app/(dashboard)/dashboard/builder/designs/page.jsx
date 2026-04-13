@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import {
   Trash2, Pencil,
   Image as ImageIcon, Paintbrush, Building2,
+  ArrowLeft,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import ConfirmDeleteModal from "@/components/ui/ConfirmDeleteModal";
@@ -111,10 +112,14 @@ export default function DesignsPage() {
   }, [deleteId, fetchDesigns]);
 
   return (
-    <section className="min-h-screen bg-background px-3 py-4 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
+    <section className="min-h-screen bg-background rounded-r24 px-3 py-4 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
       <div className="max-w-[1100px] mx-auto space-y-4 sm:space-y-6 md:space-y-s32">
         {/* ══ HEADER ══ */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col  sm:flex-row sm:items-end sm:justify-between">
+           <button onClick={() => router.push("/dashboard/builder")}
+            className="flex items-center gap-2 text-sm text-secondary hover:text-main transition-colors mb-5">
+            <ArrowLeft size={14} /> Back
+          </button>
           <Button
             onClick={() => router.push("/dashboard/builder/designs/add")}
             className="rounded-r16 px-5 py-2.5 w-full sm:w-auto text-center"

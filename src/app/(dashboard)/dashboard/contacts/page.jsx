@@ -140,28 +140,28 @@ export default function ContactsPage() {
   }, [deleteId, fetchContacts]);
 
   return (
-    <section className="min-h-screen bg-background rounded-r16 sm:rounded-r24 px-3 py-4 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
-      <div className="max-w-[1000px] mx-auto space-y-4 sm:space-y-6 md:space-y-s32">
+    <section className="w-full min-h-screen bg-background px-4 py-4 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
+      <div className="w-full max-w-[1000px] mx-auto space-y-4 sm:space-y-6 md:space-y-8">
         {/* ══ TITLE ══ */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="w-full flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="heading-h3 sm:heading-h2 text-main">Contacts</h1>
           {!loading && counts.s.pending > 0 && (
             <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-amber-50 border border-amber-200/40 rounded-r8 sm:rounded-r16 w-fit">
-              <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-              <p className="caption text-amber-700 font-semibold">
+              <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
+              <p className="caption text-amber-700 font-semibold whitespace-nowrap">
                 {counts.s.pending} pending
               </p>
             </div>
           )}
         </div>
 
-        {/* ══ STATUS TABS ══ */}
-        <div className="flex gap-1 sm:gap-1.5 p-1 bg-gray-100/80 rounded-r8 sm:rounded-r16 w-full sm:w-fit overflow-x-auto no-scrollbar">
+        {/* ══ STATUS TABS — STACKED ON MOBILE ══ */}
+        <div className="w-full flex flex-wrap gap-2 sm:gap-1.5 p-1 bg-gray-100/80 rounded-r8 sm:rounded-r16">
           {TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => setTab(t.key)}
-              className={`flex-1 sm:flex-none px-3 sm:px-4 py-2 rounded-r8 text-[11px] sm:text-xs font-medium transition-all whitespace-nowrap ${
+              className={`flex-1 min-w-[80px] sm:flex-none px-3 sm:px-4 py-2 rounded-r8 text-xs font-medium transition-all whitespace-nowrap ${
                 tab === t.key
                   ? "bg-white text-main shadow-sm"
                   : "text-secondary hover:text-main"
@@ -173,13 +173,13 @@ export default function ContactsPage() {
           ))}
         </div>
 
-        {/* ══ COMPANY FILTER ══ */}
-        <div className="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 pb-1">
+        {/* ══ COMPANY FILTER — STACKED ON MOBILE ══ */}
+        <div className="w-full flex flex-wrap gap-2">
           {COMPANIES.map((c) => (
             <button
               key={c.key}
               onClick={() => setCompany(c.key)}
-              className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-r8 text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
+              className={`px-3 sm:px-4 py-2 rounded-r8 text-xs font-medium whitespace-nowrap transition-all ${
                 company === c.key
                   ? "bg-primary-main text-white shadow-sm"
                   : "bg-gray-100 text-secondary hover:bg-gray-200"
@@ -193,16 +193,18 @@ export default function ContactsPage() {
 
         {/* ══ LOADING ══ */}
         {loading && (
-          <div className="space-y-3">
+          <div className="w-full space-y-3">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="bg-white border border-gray-100 rounded-r16 sm:rounded-r24 p-4 sm:p-5 animate-pulse flex gap-3 sm:gap-4"
+                className="w-full bg-white border border-gray-100 rounded-r16 sm:rounded-r24 p-4 sm:p-5 animate-pulse"
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-100 shrink-0" />
-                <div className="flex-1 space-y-2 sm:space-y-3 py-1">
-                  <div className="h-4 bg-gray-100 rounded w-2/3 sm:w-1/3" />
-                  <div className="h-3 bg-gray-50 rounded w-1/2 sm:w-1/4" />
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-100 shrink-0" />
+                  <div className="flex-1 space-y-2 sm:space-y-3">
+                    <div className="h-4 bg-gray-100 rounded w-2/3" />
+                    <div className="h-3 bg-gray-50 rounded w-1/2" />
+                  </div>
                 </div>
               </div>
             ))}
@@ -211,10 +213,9 @@ export default function ContactsPage() {
 
         {/* ══ EMPTY ══ */}
         {!loading && filtered.length === 0 && (
-          <div className="text-center py-12 sm:py-16">
+          <div className="w-full text-center py-12 sm:py-16">
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gray-50 flex items-center justify-center mx-auto mb-3">
-              <User size={20} className="text-gray-300 sm:hidden" />
-              <User size={24} className="text-gray-300 hidden sm:block" />
+              <User size={24} className="text-gray-300" />
             </div>
             <p className="heading-h6 text-main mb-1">No contacts</p>
             <p className="caption text-secondary">
@@ -223,9 +224,9 @@ export default function ContactsPage() {
           </div>
         )}
 
-        {/* ══ CARDS ══ */}
+        {/* ══ CONTACT CARDS ══ */}
         {!loading && filtered.length > 0 && (
-          <div className="space-y-2.5 sm:space-y-3">
+          <div className="w-full space-y-3">
             {filtered.map((ct) => {
               const isPending = ct.status === "pending";
               const isOpen = expandedId === ct._id;
@@ -233,16 +234,17 @@ export default function ContactsPage() {
               return (
                 <div
                   key={ct._id}
-                  className={`bg-white border rounded-r16 sm:rounded-r24 overflow-hidden transition-all hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)] ${
+                  className={`w-full bg-white border rounded-r16 sm:rounded-r24 overflow-hidden transition-all hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)] ${
                     isPending ? "border-amber-200/60" : "border-gray-100"
                   }`}
                 >
                   {isPending && (
-                    <div className="h-0.5 bg-gradient-to-r from-amber-400 to-amber-500" />
+                    <div className="h-0.5 w-full bg-gradient-to-r from-amber-400 to-amber-500" />
                   )}
 
-                  <div className="p-3 sm:p-4 md:p-5">
-                    <div className="flex gap-2.5 sm:gap-3 md:gap-4">
+                  <div className="w-full p-4 sm:p-5">
+                    {/* Top row: avatar + info */}
+                    <div className="w-full flex gap-3 sm:gap-4 mb-3">
                       {/* Avatar */}
                       <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-primary-light/20 flex items-center justify-center shrink-0">
                         <span className="text-base sm:text-lg md:text-xl font-bold text-primary-main">
@@ -250,17 +252,18 @@ export default function ContactsPage() {
                         </span>
                       </div>
 
-                      {/* Info */}
+                      {/* Info container */}
                       <div className="flex-1 min-w-0">
-                        {/* Name + badges row */}
-                        <div className="flex items-start sm:items-center gap-1.5 sm:gap-2 flex-wrap mb-1">
-                          <h3 className="text-sm sm:text-base font-semibold text-main truncate max-w-[140px] sm:max-w-[200px] md:max-w-[280px]">
-                            {ct.name}
-                          </h3>
+                        {/* Name */}
+                        <h3 className="text-sm sm:text-base font-semibold text-main truncate mb-1">
+                          {ct.name}
+                        </h3>
 
-                          {/* Status */}
+                        {/* Badges row */}
+                        <div className="flex flex-wrap gap-1.5 mb-2">
+                          {/* Status badge */}
                           <span
-                            className={`inline-flex items-center gap-1 text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full font-semibold border shrink-0 ${
+                            className={`inline-flex items-center gap-1 text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full font-semibold border shrink-0 ${
                               isPending
                                 ? "bg-amber-50 text-amber-700 border-amber-200"
                                 : "bg-emerald-50 text-emerald-600 border-emerald-200"
@@ -276,77 +279,46 @@ export default function ContactsPage() {
                             {isPending ? "Pending" : "Resolved"}
                           </span>
 
-                          {/* Company — hidden on very small, shown as short on mobile */}
+                          {/* Company badge */}
                           <span
-                            className={`text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full font-semibold shrink-0 hidden xs:inline-flex ${
+                            className={`inline-flex text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0 ${
                               COMPANY_COLOR[ct.company] ||
                               "bg-gray-100 text-gray-600"
                             }`}
                           >
-                            <span className="sm:hidden">
-                              {ct.company?.charAt(0).toUpperCase() +
-                                ct.company?.slice(1)}
-                            </span>
-                            <span className="hidden sm:inline">
-                              {COMPANY_LABEL[ct.company] || ct.company}
-                            </span>
-                          </span>
-
-                          {/* Time — desktop only inline */}
-                          <span className="caption text-secondary/50 ml-auto shrink-0 hidden md:block">
-                            {timeAgo(ct.createdAt)}
+                            {COMPANY_LABEL[ct.company] || ct.company}
                           </span>
                         </div>
 
-                        {/* Company on very small screens */}
-                        <span
-                          className={`xs:hidden text-[9px] px-1.5 py-0.5 rounded-full font-semibold inline-flex mb-1 ${
-                            COMPANY_COLOR[ct.company] ||
-                            "bg-gray-100 text-gray-600"
-                          }`}
-                        >
-                          {ct.company?.charAt(0).toUpperCase() +
-                            ct.company?.slice(1)}
-                        </span>
+                        {/* Contact info */}
+                        <div className="space-y-1 mb-2">
+                          <a
+                            href={`tel:${ct.phone}`}
+                            className="inline-flex items-center gap-1 text-xs sm:caption text-primary-main font-medium hover:underline w-full"
+                          >
+                            <Phone size={12} className="shrink-0" />
+                            <span className="truncate">+91 {ct.phone}</span>
+                          </a>
 
-                        {/* Phone */}
-                        <a
-                          href={`tel:${ct.phone}`}
-                          className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:caption text-primary-main font-medium hover:underline mb-1"
-                        >
-                          <Phone size={10} className="sm:hidden" />
-                          <Phone size={11} className="hidden sm:block" />
-                          +91 {ct.phone}
-                        </a>
+                          <p className="text-xs sm:caption text-secondary/50 flex items-center gap-1">
+                            <Clock size={10} className="shrink-0" />
+                            {timeAgo(ct.createdAt)}
+                          </p>
+                        </div>
 
-                        {/* Time — mobile/tablet */}
-                        <p className="text-[10px] sm:caption text-secondary/50 md:hidden flex items-center gap-1 mt-0.5">
-                          <Clock size={8} className="sm:hidden" />
-                          <Clock size={9} className="hidden sm:block" />
-                          {timeAgo(ct.createdAt)}
-                        </p>
-
-                        {/* Message */}
+                        {/* Message preview */}
                         {ct.description && (
                           <button
                             onClick={() =>
                               setExpandedId(isOpen ? null : ct._id)
                             }
-                            className="mt-1.5 text-[11px] sm:caption text-secondary hover:text-main flex items-center gap-1 sm:gap-1.5 transition-colors text-left"
+                            className="text-xs cursor-pointer sm:caption text-secondary hover:text-main flex items-start gap-1 transition-colors text-left w-full"
                           >
                             <MessageSquare
-                              size={9}
-                              className="shrink-0 sm:hidden"
+                              size={11}
+                              className="shrink-0 mt-0.5"
                             />
-                            <MessageSquare
-                              size={10}
-                              className="shrink-0 hidden sm:block"
-                            />
-                            <span
-                              className={`${
-                                isOpen ? "" : "line-clamp-1"
-                              } break-all`}
-                            >
+                            <span className={isOpen ? "" : "line-clamp-2"}>
                               {ct.description}
                             </span>
                           </button>
@@ -354,16 +326,12 @@ export default function ContactsPage() {
                       </div>
                     </div>
 
-                    {/* Expanded */}
+                    {/* Expanded message */}
                     {isOpen && ct.description && (
-                      <div className="mt-2.5 sm:mt-3 ml-[50px] sm:ml-[60px] md:ml-[72px] p-2.5 sm:p-3 bg-gray-50 rounded-r8 sm:rounded-r16 border border-gray-100">
-                        <p className="text-[10px] sm:caption text-secondary font-semibold mb-1 flex items-center gap-1 sm:gap-1.5">
-                          <MessageSquare size={10} className="sm:hidden" />
-                          <MessageSquare
-                            size={11}
-                            className="hidden sm:block"
-                          />
-                          Message
+                      <div className="w-full p-3 sm:p-4 bg-gray-50 rounded-r8 sm:rounded-r16 border border-gray-100 mb-3">
+                        <p className="text-xs sm:caption text-secondary font-semibold mb-2 flex items-center gap-1">
+                          <MessageSquare size={11} className="shrink-0" />
+                          Full Message
                         </p>
                         <p className="text-xs sm:text-sm text-main leading-relaxed whitespace-pre-wrap break-words">
                           {ct.description}
@@ -371,43 +339,37 @@ export default function ContactsPage() {
                       </div>
                     )}
 
-                    {/* Actions */}
-                    <div className="flex items-center gap-1.5 sm:gap-2 mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-gray-50">
+                    {/* Action buttons */}
+                    <div className="w-full flex gap-2 pt-3 border-t border-gray-50">
                       <button
                         onClick={() => toggleStatus(ct)}
                         disabled={updatingId === ct._id}
-                        className={`flex-1 sm:flex-none flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-r8 text-[11px] sm:caption font-semibold transition-all disabled:opacity-50 ${
+                        className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-r8 text-xs sm:caption font-semibold transition-all disabled:opacity-50 cursor-pointer ${
                           isPending
-                            ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
-                            : "bg-amber-50 text-amber-600 hover:bg-amber-100"
+                            ? "bg-amber-50 text-amber-600 hover:bg-amber-100"
+                            : " bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
                         }`}
                       >
                         {updatingId === ct._id ? (
-                          <Loader2 size={11} className="animate-spin" />
+                          <Loader2 size={12} className="animate-spin" />
                         ) : isPending ? (
                           <>
-                            <CheckCircle2 size={11} />
-                            <span className="hidden xs:inline">Resolve</span>
-                            <span className="xs:hidden">✓</span>
+                            <CheckCircle2 size={12} className="shrink-0" />
+                            <span className="cursor-pointer ">Resolve</span>
                           </>
                         ) : (
                           <>
-                            <AlertCircle size={11} />
-                            <span className="hidden xs:inline">Reopen</span>
-                            <span className="xs:hidden">↩</span>
+                            
+                            <span className=" cursor-pointer">Resolved</span>
                           </>
                         )}
                       </button>
 
                       <button
                         onClick={() => setDeleteId(ct._id)}
-                        className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-r8 border border-gray-100 hover:bg-red-50 hover:border-red-200 transition-all shrink-0 ml-auto"
+                        className="w-10 h-10 flex items-center justify-center rounded-r8 border border-gray-100 hover:bg-red-50 hover:border-red-200 transition-all shrink-0"
                       >
-                        <Trash2 size={12} className="text-gray-400 sm:hidden" />
-                        <Trash2
-                          size={13}
-                          className="text-gray-400 hidden sm:block"
-                        />
+                        <Trash2 size={14} className="text-gray-400" />
                       </button>
                     </div>
                   </div>
@@ -417,8 +379,9 @@ export default function ContactsPage() {
           </div>
         )}
 
+        {/* Footer text */}
         {!loading && filtered.length > 0 && (
-          <p className="text-center text-[10px] sm:caption text-secondary/50">
+          <p className="w-full text-center text-xs sm:caption text-secondary/50">
             {filtered.length} of {contacts.length}
           </p>
         )}

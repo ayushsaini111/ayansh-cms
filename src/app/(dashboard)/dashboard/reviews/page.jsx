@@ -93,7 +93,7 @@ export default function ReviewsPage() {
   }, [deleteId, fetchReviews]);
 
   return (
-    <section className="min-h-screen bg-background px-4 py-6 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
+    <section className="min-h-screen bg-background rounded-r24  px-4 py-6 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
       <div className="max-w-[1000px] mx-auto space-y-6 md:space-y-s32">
         {/* ══ HEADER ══ */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -152,11 +152,10 @@ export default function ReviewsPage() {
           reviews.map((review) => (
             <div
               key={review._id}
-              className={`bg-white border rounded-r24 overflow-hidden transition-all hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)] ${
-                review.showOnFrontend
+              className={`bg-white border rounded-r24 overflow-hidden transition-all hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)] ${review.showOnFrontend
                   ? "border-primary-main/20"
                   : "border-gray-100"
-              }`}
+                }`}
             >
               <div className="p-4 sm:p-5">
                 <div className="flex gap-3 sm:gap-4">
@@ -178,16 +177,7 @@ export default function ReviewsPage() {
                             {review.name}
                           </h3>
 
-                          {/* Visibility badge */}
-                          <span
-                            className={`text-[10px] px-2 py-0.5 rounded-full font-semibold border shrink-0 ${
-                              review.showOnFrontend
-                                ? "bg-emerald-50 text-emerald-600 border-emerald-200"
-                                : "bg-gray-100 text-gray-500 border-gray-200"
-                            }`}
-                          >
-                            {review.showOnFrontend ? "Live" : "Hidden"}
-                          </span>
+
                         </div>
 
                         <p className="caption text-secondary">
@@ -211,7 +201,7 @@ export default function ReviewsPage() {
                       </div>
 
                       {/* Menu */}
-                      <div className="relative">
+                      <div className="relative sm:hidden">
                         <button
                           data-menu
                           onClick={() =>
@@ -263,27 +253,7 @@ export default function ReviewsPage() {
 
                 {/* Actions */}
                 <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-50">
-                  <button
-                    onClick={() => toggleVisibility(review)}
-                    disabled={togglingId === review._id}
-                    className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-r8 caption font-semibold transition-all disabled:opacity-50 ${
-                      review.showOnFrontend
-                        ? "bg-primary-light/20 text-primary-main"
-                        : "bg-gray-100 text-gray-500"
-                    }`}
-                  >
-                    {togglingId === review._id ? (
-                      <Loader2 size={12} className="animate-spin" />
-                    ) : review.showOnFrontend ? (
-                      <>
-                        <Eye size={12} /> Live
-                      </>
-                    ) : (
-                      <>
-                        <EyeOff size={12} /> Hidden
-                      </>
-                    )}
-                  </button>
+
 
                   <button
                     onClick={() =>

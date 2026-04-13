@@ -117,7 +117,7 @@ export default function EditReviewPage() {
   }
 
   return (
-    <section className="min-h-screen bg-background px-4 py-6 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
+    <section className="min-h-screen bg-background rounded-r24  px-4 py-6 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
       <div className="max-w-2xl mx-auto">
         <button
           onClick={() => router.back()}
@@ -233,29 +233,7 @@ export default function EditReviewPage() {
             )}
           </div>
 
-          {/* ── Visibility ── */}
-          <div className="bg-white rounded-r24 border border-gray-100 p-s24">
-            <label className={labelCls}>Visibility</label>
-            <div className="flex items-center gap-3 mt-1">
-              <button
-                type="button"
-                onClick={() => setShowOnFrontend((v) => !v)}
-                className={`relative w-11 h-6 rounded-full transition-colors ${
-                  showOnFrontend ? "bg-primary-main" : "bg-gray-300"
-                }`}
-              >
-                <span
-                  className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${
-                    showOnFrontend ? "translate-x-5" : ""
-                  }`}
-                />
-              </button>
-              <span className="text-sm text-secondary">
-                {showOnFrontend ? "Visible on website" : "Hidden"}
-              </span>
-            </div>
-          </div>
-
+         
           {/* ── Submit ── */}
           <div className="flex justify-end gap-3">
             <button

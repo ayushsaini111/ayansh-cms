@@ -302,29 +302,7 @@ export default function EditPropertyPage() {
             {errors.description && <p className={errCls}>{errors.description.message}</p>}
           </div>
 
-          {/* SETTINGS */}
-          <div className="bg-white rounded-r24 border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.04)] p-s24 md:p-s32">
-            <h3 className="heading-h5 text-main mb-s24">Settings</h3>
-            <div className="grid md:grid-cols-2 gap-s24">
-              <div>
-                <label className={labelCls}>Listing Status</label>
-                <select {...register("status")} className={inputCls}>
-                  {STATUS_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className={labelCls}>Frontend Visibility</label>
-                <div className="flex items-center gap-3 mt-2">
-                  <button type="button" role="switch" aria-checked={showOnFrontend}
-                    onClick={() => setShowOnFrontend(v => !v)}
-                    className={`relative w-11 h-6 rounded-full transition-colors duration-200 shrink-0 ${showOnFrontend ? "bg-primary-main" : "bg-gray-300"}`}>
-                    <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-200 ${showOnFrontend ? "translate-x-5" : ""}`} />
-                  </button>
-                  <span className="text-sm text-secondary">{showOnFrontend ? "Visible on website" : "Hidden from website"}</span>
-                </div>
-              </div>
-            </div>
-          </div>
+        
 
           {/* ACTIONS */}
           <div className="flex justify-end gap-3 pb-s24">

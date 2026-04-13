@@ -5,10 +5,24 @@ import { Lock, Eye, EyeOff, ArrowRight, ShieldCheck, AlertCircle } from "lucide-
 import { useRouter, usePathname } from "next/navigation";
 import Button from "./ui/Button";
 
+const SESSION_DURATION = 4 * 60 * 60 * 1000; // 1 min for testing
+const AUTH_TS_KEY = "cms_auth_ts";
+
+function isSessionValid() {
+  try {
+    const ts = localStorage.getItem(AUTH_TS_KEY);
+    if (!ts) return false;
+    return Date.now() - Number(ts) < SESSION_DURATION;
+  } catch {
+    return false;
+  }
+}
+
 export default function CmsGuard({ children }) {
   const router = useRouter();
   const pathname = usePathname();
 
+  const [mounted, setMounted] = useState(false);       // ✅ track hydration
   const [isAllowed, setIsAllowed] = useState(false);
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,30 +30,29 @@ export default function CmsGuard({ children }) {
   const [showPassword, setShowPassword] = useState(false);
   const [shake, setShake] = useState(false);
 
-  // If the session is valid (we get a verify-success or from cookie middleware), allow immediately
   useEffect(() => {
-    // This is a lightweight client-side check to avoid flashing the login screen
-    // Ideally your middleware handles this; this is a UX fallback to recheck token validity if user returns
-    const checkToken = async () => {
-      try {
-        const res = await fetch("/api/auth/verify-token", { method: "POST" }); // optional endpoint; or rely on middleware redirects
-        if (res.ok) {
-          setIsAllowed(true);
-        }
-      } catch {
-        // Silent fail — if there’s no such endpoint, the middleware redirect will handle it
-      }
-    };
-    checkToken();
+    // ✅ Now we're on the client — check localStorage synchronously
+    if (isSessionValid()) {
+      setIsAllowed(true);
+    } else {
+      // Fallback: verify with server
+      fetch("/api/auth/verify-token", { method: "POST" })
+        .then((res) => {
+          if (res.ok) {
+            localStorage.setItem(AUTH_TS_KEY, Date.now().toString());
+            setIsAllowed(true);
+          } else {
+            localStorage.removeItem(AUTH_TS_KEY);
+          }
+        })
+        .catch(() => { });
+    }
+    setMounted(true); // ✅ reveal UI only after check is done
   }, []);
 
   const handleVerify = async (e) => {
     e.preventDefault();
-
-    if (!password.trim()) {
-      setError("Please enter the password");
-      return;
-    }
+    if (!password.trim()) { setError("Please enter the password"); return; }
 
     setLoading(true);
     setError("");
@@ -52,17 +65,16 @@ export default function CmsGuard({ children }) {
       });
 
       if (res.ok) {
+        localStorage.setItem(AUTH_TS_KEY, Date.now().toString());
         setIsAllowed(true);
-        // Keep the user on their intended route; in many apps this is handled by middleware
         router.refresh();
       } else {
         setError("Incorrect password");
         setPassword("");
         setShake(true);
-        setTimeout(() => setShake(false), 600); // reset shake animation
+        setTimeout(() => setShake(false), 600);
       }
     } catch (err) {
-      console.error("Auth verification error:", err);
       setError("Something went wrong while verifying. Please retry.");
       setShake(true);
       setTimeout(() => setShake(false), 600);
@@ -71,19 +83,15 @@ export default function CmsGuard({ children }) {
     }
   };
 
-  // Enter key support for password field
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      handleVerify(e);
-    }
+    if (e.key === "Enter") handleVerify(e);
   };
 
-  // If allowed, render children
-  if (isAllowed) {
-    return children;
-  }
+  // ✅ Render nothing until client has checked localStorage — eliminates flicker
+  if (!mounted) return null;
 
-  // Lock screen — clean, secure, modern feel
+  if (isAllowed) return children;
+
   return (
     <div className="min-h-screen relative flex items-center justify-center bg-background px-4 overflow-hidden">
       {/* Background decorative gradients */}
@@ -109,9 +117,8 @@ export default function CmsGuard({ children }) {
 
         {/* Login Card */}
         <div
-          className={`bg-white rounded-r24 border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.06)] p-6 sm:p-8 transition-transform duration-300 ${
-            shake ? "animate-shake" : ""
-          }`}
+          className={`bg-white rounded-r24 border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.06)] p-6 sm:p-8 transition-transform duration-300 ${shake ? "animate-shake" : ""
+            }`}
           role="dialog"
           aria-labelledby="cms-login-heading"
           aria-describedby="cms-login-desc"
@@ -145,11 +152,10 @@ export default function CmsGuard({ children }) {
                   autoComplete="current-password"
                   aria-invalid={error ? "true" : "false"}
                   aria-describedby={error ? "pw-error" : undefined}
-                  className={`w-full px-4 py-3.5 pr-12 rounded-r16 border-2 text-sm transition-all duration-200 outline-none bg-gray-50/50 ${
-                    error
+                  className={`w-full px-4 py-3.5 pr-12 rounded-r16 border-2 text-sm transition-all duration-200 outline-none bg-gray-50/50 ${error
                       ? "border-red-300 focus:border-red-400 focus:ring-2 focus:ring-red-100"
                       : "border-gray-200 focus:border-primary-main focus:ring-2 focus:ring-primary-main/10"
-                  }`}
+                    }`}
                 />
 
                 <button
@@ -183,7 +189,7 @@ export default function CmsGuard({ children }) {
               type="submit"
               disabled={loading}
               aria-live="polite"
-              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-r16 bg-gradient-to-r from-primary-main to-primary-light text-white text-sm font-semibold hover:shadow-lg hover:shadow-primary-main/20 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
+              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-r16 bg-gradient-to-r from-primary-main to-green-600 text-white text-sm font-semibold hover:shadow-lg hover:shadow-primary-main/20 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
             >
               {loading ? (
                 <>
@@ -200,7 +206,7 @@ export default function CmsGuard({ children }) {
           </form>
         </div>
 
-     
+
       </div>
 
       {/* Shake animation for failed password */}

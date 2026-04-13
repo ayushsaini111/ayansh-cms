@@ -90,7 +90,7 @@ export default function AddVideoPage() {
   const allDone = queue.length > 0 && queue.every(q => q.status === "done");
 
   return (
-    <section className="min-h-screen bg-background p-s24 md:p-s40">
+    <section className="min-h-screen rounded-r24 bg-background p-s24 md:p-s40">
       <div className="max-w-4xl mx-auto space-y-s32">
 
         {/* HEADER */}

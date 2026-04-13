@@ -94,14 +94,14 @@ export default function LeadsPage() {
   }, [deleteId, fetchLeads]);
 
   return (
-    <section className="min-h-screen bg-background rounded-r24 px-4 py-6 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
+    <section className="min-h-screen bg-background rounded-r24 px-4 py-6 sm:px-6 sm:py-8 md:px-s40 md:py-s40 overflow-hidden">
       <div className="max-w-[1100px] mx-auto space-y-6 md:space-y-s32">
 
         {/* ══ HEADER ══ */}
         <div>
           <button onClick={() => router.push("/dashboard/elevating")}
             className="flex items-center gap-2 text-sm text-secondary hover:text-main transition-colors mb-5">
-            <ArrowLeft size={14} /> Dashboard
+            <ArrowLeft size={14} /> Back
           </button>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -122,13 +122,13 @@ export default function LeadsPage() {
         </div>
 
         {/* ══ STATS ══ */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 overflow-x-auto">
           {[
             { label: "Total", value: counts.all, icon: User, bg: "bg-gray-50", text: "text-gray-600" },
             { label: "New", value: counts.new, icon: AlertCircle, bg: "bg-amber-50", text: "text-amber-600" },
             { label: "Contacted", value: counts.contacted, icon: CheckCircle2, bg: "bg-emerald-50", text: "text-emerald-600" },
           ].map(({ label, value, icon: Icon, bg, text }) => (
-            <div key={label} className="bg-white border border-gray-100 rounded-r16 sm:rounded-r24 p-4 sm:p-s24">
+            <div key={label} className="bg-white border border-gray-100 rounded-r16 sm:rounded-r24 p-4 sm:p-s24 shrink-0 w-full">
               <div className={`w-9 h-9 rounded-r8 ${bg} flex items-center justify-center mb-3`}>
                 <Icon size={15} className={text} />
               </div>
@@ -142,10 +142,10 @@ export default function LeadsPage() {
 
         {/* ══ FILTERS ══ */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex gap-1.5 p-1 bg-gray-100/80 rounded-r16 w-fit">
+          <div className="flex gap-1.5 p-1 bg-gray-100/80 rounded-r16 w-fit overflow-x-auto">
             {TABS.map((t) => (
               <button key={t.key} onClick={() => setTab(t.key)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-r8 text-xs font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-r8 text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                   tab === t.key ? "bg-white text-main shadow-sm" : "text-secondary hover:text-main"
                 }`}>
                 <t.icon size={12} /> {t.label}
@@ -168,7 +168,7 @@ export default function LeadsPage() {
 
         {/* ══ LIST ══ */}
         {loading && (
-          <div className="space-y-3">
+          <div className="space-y-3 overflow-hidden">
             {[1, 2, 3].map((i) => (
               <div key={i} className="bg-white border border-gray-100 rounded-r24 p-5 animate-pulse flex gap-4">
                 <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-r16 bg-gray-100 shrink-0" />
@@ -194,7 +194,7 @@ export default function LeadsPage() {
         )}
 
         {!loading && filtered.length > 0 && (
-          <div className="space-y-3">
+          <div className="space-y-3 overflow-hidden">
             {filtered.map((lead) => {
               const img = lead.propertyId?.featuredImage;
               const propTitle = lead.propertyId?.title;
@@ -212,7 +212,7 @@ export default function LeadsPage() {
 
                   <div className="p-4 sm:p-5">
                     {/* ── ROW ── */}
-                    <div className="flex gap-3 sm:gap-4">
+                    <div className="flex gap-3 sm:gap-4 min-w-0">
                       {/* Image */}
                       {img ? (
                         <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-r16 overflow-hidden bg-gray-100 shrink-0">
@@ -229,7 +229,7 @@ export default function LeadsPage() {
                       {/* Info */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <h3 className="text-sm sm:text-base font-semibold text-main truncate max-w-[200px] sm:max-w-[280px]">
+                          <h3 className="text-sm sm:text-base font-semibold text-main truncate">
                             {lead.name}
                           </h3>
                           <StatusBadge status={lead.status} />
@@ -239,19 +239,19 @@ export default function LeadsPage() {
                         </div>
 
                         <a href={`tel:${lead.phone}`}
-                          className="inline-flex items-center gap-1.5 caption text-primary-main font-medium hover:underline mb-1.5">
+                          className="inline-flex items-center gap-1.5 caption text-primary-main font-medium hover:underline mb-1.5 truncate">
                           <Phone size={11} /> {lead.phone}
                         </a>
 
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                           {propTitle && (
-                            <p className="caption text-main font-medium flex items-center gap-1.5 truncate max-w-[200px]">
+                            <p className="caption text-main font-medium flex items-center gap-1.5 truncate">
                               <Building2 size={11} className="shrink-0 text-secondary" />
                               <span className="truncate">{propTitle}</span>
                             </p>
                           )}
                           {lead.location && !propTitle && (
-                            <p className="caption text-secondary flex items-center gap-1.5 truncate max-w-[180px]">
+                            <p className="caption text-secondary flex items-center gap-1.5 truncate">
                               <MapPin size={11} className="shrink-0" />
                               <span className="truncate">{lead.location}</span>
                             </p>
@@ -268,9 +268,9 @@ export default function LeadsPage() {
 
                         {lead.message && (
                           <button onClick={() => setExpandedId(open ? null : lead._id)}
-                            className="mt-1.5 caption text-secondary hover:text-main flex items-center gap-1.5">
+                            className="mt-1.5 caption text-secondary hover:text-main flex items-center gap-1.5 truncate">
                             <MessageSquare size={10} />
-                            <span className={open ? "" : "line-clamp-1"}>{lead.message}</span>
+                            <span className={open ? "" : "line-clamp-1 truncate"}>{lead.message}</span>
                           </button>
                         )}
                       </div>
@@ -288,11 +288,11 @@ export default function LeadsPage() {
                           ? <Loader2 size={12} className="animate-spin" />
                           : isNew
                             ? <><CheckCircle2 size={12} /> Contacted</>
-                            : <><Clock size={12} /> Reopen</>}
+                            : <><Clock size={12} /> pending</>}
                       </button>
 
                       {propId && (
-                        <button onClick={() => router.push(`/dashboard/elevating/properties/edit/${propId}`)}
+                        <button onClick={() => window.open(`${process.env.NEXT_PUBLIC_FRONTEND_URL}/properties/${propId}`, "_blank")}
                           className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-r8 bg-gray-50 text-secondary caption font-medium hover:bg-gray-100 transition-colors">
                           <Eye size={12} /> Property
                         </button>
@@ -337,10 +337,10 @@ function StatusBadge({ status }) {
   const isNew = status === "new";
   return (
     <span className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0 ${
-      isNew ? "bg-amber-50 text-amber-700 border border-amber-200" : "bg-emerald-50 text-emerald-600 border border-emerald-200"
+      isNew ? "bg-emerald-50 text-emerald-600 border border-emerald-200" : " bg-amber-50 text-amber-700 border border-amber-200"
     }`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${isNew ? "bg-amber-500 animate-pulse" : "bg-emerald-500"}`} />
-      {isNew ? "New" : "Contacted"}
+      <span className={`w-1.5 h-1.5 rounded-full ${isNew ? "bg-emerald-500" : " bg-amber-500 animate-pulse"}`} />
+      {isNew ? "Contacted" : "New"}
     </span>
   );
 }

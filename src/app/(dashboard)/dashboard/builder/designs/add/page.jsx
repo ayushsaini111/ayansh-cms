@@ -76,7 +76,7 @@ export default function AddDesignPage() {
   };
 
   return (
-    <section className="min-h-screen bg-background px-3 py-4 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
+    <section className="min-h-screen bg-background rounded-r24 px-3 py-4 sm:px-6 sm:py-8 md:px-s40 md:py-s40">
       <div className="max-w-xl mx-auto">
         <button
           onClick={() => router.back()}
