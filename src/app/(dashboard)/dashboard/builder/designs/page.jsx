@@ -216,7 +216,10 @@ export default function DesignsPage() {
                 </span>
 
                 {/* Actions — visible on hover */}
-                <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+             <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 flex items-center justify-end gap-2 
+  opacity-100 xl:opacity-0 xl:group-hover:opacity-100 
+  translate-y-0 sm:translate-y-2 sm:group-hover:translate-y-0 
+  transition-all duration-300">
                   {/* Edit */}
                   <button
                     onClick={() => openEdit(design)}
